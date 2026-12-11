@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog VMware | Recursos Técnicos y Arquitectura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --header-start: #0077c8;
+      --header-end: #000099;
+      --accent-color: #1d4ed8;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior con degradado estilo Blog VMware */
+    header {
+      background: linear-gradient(90deg, var(--header-start) 0%, var(--header-end) 100%);
+      color: #ffffff;
+      padding: 1.15rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    nav a, nav button {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+
+    nav a:hover, nav button:hover, nav a.active {
+      color: #ffffff;
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .btn-customize {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-customize:hover {
+      background: rgba(255, 255, 255, 0.26) !important;
+    }
+
+    /* Contenedor Principal */
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    /* Hero central basado en la imagen */
+    .hero {
+      text-align: center;
+      max-width: 860px;
+      margin: 1rem auto 4rem auto;
+    }
+
+    .author-pill {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.15rem;
+      border-radius: 9999px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-statement {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+    }
+
+    /* Tarjetas de secciones */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    /* Vistas internas (SPA) */
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Calculadora VCF / Licenciamiento */
+    .calc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .result-panel {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .result-number {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin: 0.25rem 0;
+    }
+
+    /* Drawer / Modal de Personalización */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      padding: 1.75rem;
+      overflow-y: auto;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .color-input {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .color-input input[type="color"] {
+      border: none;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      background: none;
+    }
+
+    .presets {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+      font-family: inherit;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header>
+    <div class="nav-container">
+      <a href="#/inicio" class="brand" id="ui-brand">Blog VMware</a>
+      <nav>
+        <a href="#/inicio" data-route="inicio" class="active">Entradas</a>
+        <a href="#/sobre-mi" data-route="sobre-mi">Sobre mí</a>
+        <a href="#/calculadora" data-route="calculadora">Calculadora</a>
+        <a href="#/rss" data-route="rss">RSS</a>
+        <button type="button" class="btn-customize" id="open-customizer">⚙️ Personalizar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISTA 1: INICIO / ENTRADAS -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <span class="author-pill" id="ui-badge">BLOG DE DEISY</span>
+        <h1 class="hero-statement" id="ui-bio">
+          Este espacio está diseñado para centralizar recursos técnicos, guías de arquitectura y metodologías de dimensionamiento enfocadas en soluciones de infraestructura para centros de datos, entornos multicloud y redes empresariales. Utiliza el menú superior o las secciones a continuación para explorar el perfil profesional, proyectos en ejecución o la calculadora técnica de licenciamiento.
+        </h1>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Arquitectura VCF</span>
+          <h3>Guía de Diseño para VMware Cloud Foundation 9</h3>
+          <p>Topologías de red, gestión de dominios de carga de trabajo y mejores prácticas para despliegues privados.</p>
+          <a href="#/calculadora" class="card-link">Dimensionar entorno →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Redes & NSX</span>
+          <h3>Microsegmentación y Conectividad Multicloud</h3>
+          <p>Patrones de diseño para Gateways Tier-0/Tier-1, BGP dinámico y seguridad distribuida en centros de datos.</p>
+          <a href="#/sobre-mi" class="card-link">Ver experiencia técnica →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Dimensionamiento</span>
+          <h3>Calculadora Técnica de Licenciamiento por Cores</h3>
+          <p>Estima la suscripción necesaria para VCF y vSphere Foundation considerando el mínimo de 16 cores por CPU.</p>
+          <a href="#/calculadora" class="card-link">Abrir calculadora →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISTA 2: SOBRE MÍ -->
+    <section id="view-sobre-mi" class="view">
+      <h2 class="section-title">Perfil Profesional</h2>
+      <p class="section-subtitle" id="ui-about-sub">Especialista en arquitectura de nube privada, virtualización y redes definidas por software.</p>
+      <div class="card">
+        <span class="card-tag" id="ui-author-role">ARQUITECTURA & CONSULTORÍA</span>
+        <h3 id="ui-author-fullname">Deisy — Especialista en Infraestructura Cloud</h3>
+        <p id="ui-about-text">
+          Enfocado en el diseño, implementación y optimización de plataformas basadas en VMware Cloud Foundation (VCF), vSphere, vSAN y NSX. Este portal recopila notas de campo, calculadoras de dimensionamiento y documentación de referencia para proyectos empresariales.
+        </p>
+      </div>
+    </section>
+
+    <!-- VISTA 3: CALCULADORA DE LICENCIAMIENTO -->
+    <section id="view-calculadora" class="view">
+      <h2 class="section-title">Calculadora Técnica de Licenciamiento</h2>
+      <p class="section-subtitle">Calcula los cores licenciables según las reglas estándar de suscripción (mínimo 16 cores por procesador físico).</p>
+      <div class="calc-box">
+        <div>
+          <div class="form-group">
+            <label for="calc-hosts">Cantidad de Hosts ESXi</label>
+            <input type="number" id="calc-hosts" value="4" min="1" />
+          </div>
+          <div class="form-group">
+            <label for="calc-sockets">Procesadores (Sockets) por Host</label>
+            <input type="number" id="calc-sockets" value="2" min="1" max="8" />
+          </div>
+          <div class="form-group">
+            <label for="calc-cores">Cores físicos por Procesador</label>
+            <input type="number" id="calc-cores" value="16" min="4" max="128" />
+          </div>
+          <div class="form-group">
+            <label for="calc-edition">Edición de Suscripción</label>
+            <select id="calc-edition">
+              <option value="VCF">VMware Cloud Foundation (VCF)</option>
+              <option value="VVF">VMware vSphere Foundation (VVF)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-panel">
+          <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Total Requerido</span>
+          <div class="result-number" id="calc-result">128 Cores</div>
+          <p id="calc-detail" style="font-size: 0.9rem; margin-top: 0.5rem;">
+            4 hosts × 2 sockets × 16 cores licenciables por CPU (VCF).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: RSS / SUSCRIPCIÓN -->
+    <section id="view-rss" class="view">
+      <h2 class="section-title">Canal RSS y Actualizaciones</h2>
+      <p class="section-subtitle">Mantente al día con las últimas guías de arquitectura y herramientas publicadas.</p>
+      <div class="card">
+        <h3>Feed técnico disponible</h3>
+        <p>Puedes suscribirte o compartir el enlace directo de este sitio alojado en GitHub Pages:</p>
+        <code id="ui-site-url" style="display:block; background:#f1f5f9; padding:0.75rem; border-radius:8px; font-size:0.85rem;"></code>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="ui-footer">Blog VMware · Recursos Técnicos y Arquitectura Cloud</span>
+  </footer>
+
+  <!-- PANEL LATERAL DE PERSONALIZACIÓN -->
+  <div class="drawer-backdrop" id="customizer-drawer">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Personalizar Sitio</h3>
+        <button type="button" id="close-customizer" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">
+        Adapta el nombre, textos y colores. Luego puedes descargar el archivo <strong>index.html</strong> listo para subir a tu GitHub.
+      </p>
+
+      <div class="presets">
+        <button type="button" class="preset-btn" data-preset="vmware">🔵 Azul VMware</button>
+        <button type="button" class="preset-btn" data-preset="emerald">🟢 Verde VCF</button>
+        <button type="button" class="preset-btn" data-preset="purple">🟣 Morado Cloud</button>
+        <button type="button" class="preset-btn" data-preset="slate">⚫ Oscuro Tech</button>
+      </div>
+
+      <div class="form-group">
+        <label>Título de la barra superior</label>
+        <input type="text" id="cfg-brand" />
+      </div>
+
+      <div class="form-group">
+        <label>Etiqueta de autor (Píldora superior)</label>
+        <input type="text" id="cfg-badge" />
+      </div>
+
+      <div class="form-group">
+        <label>Nombre completo (Sección Sobre mí)</label>
+        <input type="text" id="cfg-fullname" />
+      </div>
+
+      <div class="form-group">
+        <label>Texto principal de bienvenida</label>
+        <textarea id="cfg-bio" rows="5"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Colores del degradado superior y acentos</label>
+        <div class="color-row">
+          <div class="color-input">
+            <input type="color" id="cfg-start" />
+            <span style="font-size:0.78rem;">Inicio Barra</span>
+          </div>
+          <div class="color-input">
+            <input type="color" id="cfg-end" />
+            <span style="font-size:0.78rem;">Fin Barra</span>
+          </div>
+          <div class="color-input">
+            <input type="color" id="cfg-accent" />
+            <span style="font-size:0.78rem;">Acento / Links</span>
+          </div>
+          <div class="color-input">
+            <input type="color" id="cfg-badge-bg" />
+            <span style="font-size:0.78rem;">Fondo Píldora</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btn-export-html">⬇️ Descargar index.html para GitHub</button>
+      <button type="button" class="btn-secondary" id="btn-reset">Restaurar valores originales</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      brand: "Blog VMware",
+      badge: "BLOG DE DEISY",
+      fullname: "Deisy — Especialista en Infraestructura Cloud",
+      bio: "Este espacio está diseñado para centralizar recursos técnicos, guías de arquitectura y metodologías de dimensionamiento enfocadas en soluciones de infraestructura para centros de datos, entornos multicloud y redes empresariales. Utiliza el menú superior o las secciones a continuación para explorar el perfil profesional, proyectos en ejecución o la calculadora técnica de licenciamiento.",
+      headerStart: "#0077c8",
+      headerEnd: "#000099",
+      accentColor: "#1d4ed8",
+      badgeBg: "#dbeafe",
+      badgeText: "#1e40af"
+    };
+
+    const PRESETS = {
+      vmware: { headerStart: "#0077c8", headerEnd: "#000099", accentColor: "#1d4ed8", badgeBg: "#dbeafe", badgeText: "#1e40af" },
+      emerald: { headerStart: "#0f766e", headerEnd: "#064e3b", accentColor: "#0f766e", badgeBg: "#ccfbf1", badgeText: "#115e59" },
+      purple: { headerStart: "#6d28d9", headerEnd: "#311042", accentColor: "#6d28d9", badgeBg: "#ede9fe", badgeText: "#5b21b6" },
+      slate: { headerStart: "#1e293b", headerEnd: "#090d16", accentColor: "#0284c7", badgeBg: "#e2e8f0", badgeText: "#0f172a" }
+    };
+
+    let config = JSON.parse(localStorage.getItem("blog_vmware_cfg")) || { ...DEFAULT_CONFIG };
+
+    function applyConfig() {
+      document.documentElement.style.setProperty("--header-start", config.headerStart);
+      document.documentElement.style.setProperty("--header-end", config.headerEnd);
+      document.documentElement.style.setProperty("--accent-color", config.accentColor);
+      document.documentElement.style.setProperty("--badge-bg", config.badgeBg);
+      document.documentElement.style.setProperty("--badge-text", config.badgeText);
+
+      document.getElementById("ui-brand").textContent = config.brand;
+      document.getElementById("ui-badge").textContent = config.badge;
+      document.getElementById("ui-bio").textContent = config.bio;
+      document.getElementById("ui-author-fullname").textContent = config.fullname;
+      document.getElementById("ui-footer").textContent = `${config.brand} · ${config.badge}`;
+      document.title = `${config.brand} | ${config.badge}`;
+
+      // Sincronizar inputs del panel
+      document.getElementById("cfg-brand").value = config.brand;
+      document.getElementById("cfg-badge").value = config.badge;
+      document.getElementById("cfg-fullname").value = config.fullname;
+      document.getElementById("cfg-bio").value = config.bio;
+      document.getElementById("cfg-start").value = config.headerStart;
+      document.getElementById("cfg-end").value = config.headerEnd;
+      document.getElementById("cfg-accent").value = config.accentColor;
+      document.getElementById("cfg-badge-bg").value = config.badgeBg;
+
+      localStorage.setItem("blog_vmware_cfg", JSON.stringify(config));
+    }
+
+    // Navegación Hash SPA para GitHub Pages
+    function handleRoute() {
+      const hash = window.location.hash.replace("#/", "") || "inicio";
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+
+      const activeView = document.getElementById(`view-${hash}`) || document.getElementById("view-inicio");
+      activeView.classList.add("active");
+
+      const activeLink = document.querySelector(`nav a[data-route="${hash}"]`);
+      if (activeLink) activeLink.classList.add("active");
+    }
+
+    window.addEventListener("hashchange", handleRoute);
+
+    // Calculadora de cores VCF / VVF
+    function updateCalculator() {
+      const hosts = Math.max(1, parseInt(document.getElementById("calc-hosts").value) || 1);
+      const sockets = Math.max(1, parseInt(document.getElementById("calc-sockets").value) || 1);
+      const coresPerCpu = Math.max(1, parseInt(document.getElementById("calc-cores").value) || 16);
+      const edition = document.getElementById("calc-edition").value;
+
+      const billableCoresPerCpu = Math.max(16, coresPerCpu);
+      const totalCores = hosts * sockets * billableCoresPerCpu;
+
+      document.getElementById("calc-result").textContent = `${totalCores} Cores`;
+      document.getElementById("calc-detail").textContent =
+        `${hosts} hosts × ${sockets} sockets × ${billableCoresPerCpu} cores licenciables por CPU (${edition}).`;
+    }
+
+    ["calc-hosts", "calc-sockets", "calc-cores", "calc-edition"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+    });
+
+    // Eventos del panel de personalización
+    const drawer = document.getElementById("customizer-drawer");
+    document.getElementById("open-customizer").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("close-customizer").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.classList.remove("open"); });
+
+    document.getElementById("cfg-brand").addEventListener("input", (e) => { config.brand = e.target.value; applyConfig(); });
+    document.getElementById("cfg-badge").addEventListener("input", (e) => { config.badge = e.target.value; applyConfig(); });
+    document.getElementById("cfg-fullname").addEventListener("input", (e) => { config.fullname = e.target.value; applyConfig(); });
+    document.getElementById("cfg-bio").addEventListener("input", (e) => { config.bio = e.target.value; applyConfig(); });
+    document.getElementById("cfg-start").addEventListener("input", (e) => { config.headerStart = e.target.value; applyConfig(); });
+    document.getElementById("cfg-end").addEventListener("input", (e) => { config.headerEnd = e.target.value; applyConfig(); });
+    document.getElementById("cfg-accent").addEventListener("input", (e) => { config.accentColor = e.target.value; applyConfig(); });
+    document.getElementById("cfg-badge-bg").addEventListener("input", (e) => { config.badgeBg = e.target.value; applyConfig(); });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.assign(config, p);
+        applyConfig();
+      });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      config = { ...DEFAULT_CONFIG };
+      applyConfig();
+    });
+
+    // Exportar HTML con la configuración personalizada incrustada para subir directo a GitHub
+    document.getElementById("btn-export-html").addEventListener("click", () => {
+      drawer.classList.remove("open");
+      let htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      htmlContent = htmlContent.replace(
+        /const DEFAULT_CONFIG = \{[\s\S]*?\};/,
+        `const DEFAULT_CONFIG = ${JSON.stringify(config, null, 2)};`
+      );
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Inicialización
+    document.getElementById("ui-site-url").textContent = window.location.href;
+    applyConfig();
+    handleRoute();
+    updateCalculator();
+  </script>
+</body>
+</html>
